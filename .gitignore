@@ -1,0 +1,22 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+.amplify/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+.secrets/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

@@ -1,0 +1,5 @@
+{
+  "version": "1",
+  "mode": "local-sandbox",
+  "note": "Replaced automatically by AWS Amplify Gen 2 (npx ampx sandbox / pipeline-deploy) when cloud auth and data resources are provisioned."
+}

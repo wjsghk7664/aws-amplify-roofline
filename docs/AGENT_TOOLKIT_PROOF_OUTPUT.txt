@@ -1,0 +1,83 @@
+# AWS Agent Toolkit Skill Installation & Local Toolchain Verification Proof
+# Generated locally on Windows (strictly local — no cloud deployment or git push executed)
+# Project: d:\UserData\Desktop\earn\hackathons\aws-amplify-roofline
+# Runtime: Node.js v26.13.1 | npm 11.20.0 | npx 11.20.0 | Git 2.56.1.windows.1
+
+================================================================================
+1. COMMAND EXECUTED (with caches redirected to D:\OS-Offload\Temp)
+================================================================================
+$ npx skills add aws/agent-toolkit-for-aws --skill aws-amplify --project --copy --yes
+
+OUTPUT (EXIT_CODE=0):
+│
+●   antigravity  Agent detected — installing non-interactively
+│
+◇  Source: https://github.com/aws/agent-toolkit-for-aws.git
+│
+◇  Repository cloned
+│
+◇  Found 185 skills
+│
+●  Selected 1 skill: aws-amplify
+│
+◇  Installation Summary
+│    .agents\skills
+│      aws-amplify
+│
+│    universal (50): Antigravity, Amp, Antigravity CLI +47 more
+│
+◇  Installation complete
+│
+◆  Installed 1 skill
+│    ✓ aws-amplify (copied)
+│      → .\.agents\skills\aws-amplify
+│
+└  Done! Review skills before use; they run with full agent permissions.
+
+================================================================================
+2. SKILL LIST VERIFICATION
+================================================================================
+$ npx skills list
+
+OUTPUT (EXIT_CODE=0):
+Project Skills  .agents\skills
+
+aws-amplify
+  Agents: Antigravity, Antigravity CLI, Codex +2 more
+  Source: aws/agent-toolkit-for-aws
+
+================================================================================
+3. INSTALLED SKILL PATH & LOCKFILE PROOF
+================================================================================
+Installed directory : D:\UserData\Desktop\earn\hackathons\aws-amplify-roofline\.agents\skills\aws-amplify
+SKILL.md path       : D:\UserData\Desktop\earn\hackathons\aws-amplify-roofline\.agents\skills\aws-amplify\SKILL.md
+Total skill files   : 99 files (SKILL.md + references/)
+Source repository   : https://github.com/aws/agent-toolkit-for-aws.git
+Source skill path   : skills/core-skills/aws-amplify/SKILL.md
+Pinned commit SHA   : 554ab0a7d67c5f12181c09873c1cf19afa3b270a
+Computed hash       : 9c1285cd0de29114220a0c0dac985a6b5312318e3c0eedc76362e9dc95e63787
+Lockfile path       : D:\UserData\Desktop\earn\hackathons\aws-amplify-roofline\skills-lock.json
+
+================================================================================
+4. LOCAL AWS CLI & AMPLIFY CLI (ampx) AVAILABILITY
+================================================================================
+- `aws` CLI  : NOT INSTALLED locally (`Get-Command aws` returned not found; checked C:\Program Files\Amazon\AWSCLIV2 and D:\AWSCLIV2)
+- `ampx` CLI : INSTALLED locally in project (`node_modules\.bin\ampx`)
+  $ npx ampx --version
+  1.10.1
+- Project architecture detected by aws-amplify skill: AWS Amplify Gen 2 (`amplify/backend.ts`, `@aws-amplify/backend`, `amplify.yml`)
+
+================================================================================
+5. EXACT NEXT DEPLOYMENT COMMANDS (WHEN USER APPROVES)
+================================================================================
+Option A — Recommended (AWS Amplify Console Git Hosting, Basic Plan $0/mo, zero local AWS CLI required):
+  1. Push local `main` branch to a public GitHub repository (after explicit user confirmation).
+  2. Open AWS Amplify Console -> Create new app -> Deploy from GitHub -> select repo & `main` branch.
+     Amplify automatically reads `amplify.yml` (`ampx pipeline-deploy` + `npm run build` -> `dist/`).
+
+Option B — Local Amplify Gen 2 Sandbox / CLI Deploy (requires installing AWS CLI v2 + configuring credentials):
+  1. Install AWS CLI v2 (e.g. `winget install Amazon.AWSCLI` or MSI to D:) and run `aws configure`.
+  2. Start ephemeral Gen 2 sandbox:
+     npx ampx sandbox
+  3. Or run CI/CD Gen 2 pipeline deploy:
+     npx ampx pipeline-deploy --branch main --app-id <AMPLIFY_APP_ID>
